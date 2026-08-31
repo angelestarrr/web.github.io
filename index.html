@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hIgh Volume — Notre ifam</title>
+
+  <!-- Polices Google Fonts : une serif impériale pour les titres, une sans-serif douce pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fond décoratif façon mosaïque byzantine, purement visuel -->
+  <div class="mosaic-bg" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- ===== EN-TÊTE ===== -->
+    <header class="header">
+      <p class="header__eyebrow">👑 sous le règne de Théodora 👑</p>
+      <h1 class="header__title">hIgh Volume</h1>
+      <p class="header__subtitle">Notre ifam, notre trio, notre petite cour impériale</p>
+      <p class="header__quote">« On ne naît pas ifam, on le devient — à grand renfort de paillettes roses. »</p>
+    </header>
+
+    <!-- ===== NAVIGATION PAR ONGLETS ===== -->
+    <!-- role="tablist" et aria-* pour une navigation accessible au clavier -->
+    <nav class="tabs" role="tablist" aria-label="Membres de l'ifam">
+
+      <button class="tab" role="tab" id="tab-angele" aria-controls="panel-angele" aria-selected="true" data-member="angele">
+        <span class="tab__avatar" style="--avatar-color:#e84393;">A</span>
+        <span class="tab__name">Angèle</span>
+      </button>
+
+      <button class="tab" role="tab" id="tab-meli" aria-controls="panel-meli" aria-selected="false" tabindex="-1" data-member="meli">
+        <span class="tab__avatar" style="--avatar-color:#d63384;">M</span>
+        <span class="tab__name">Meli</span>
+      </button>
+
+      <button class="tab" role="tab" id="tab-colin" aria-controls="panel-colin" aria-selected="false" tabindex="-1" data-member="colin">
+        <span class="tab__avatar" style="--avatar-color:#c2185b;">C</span>
+        <span class="tab__name">Colin</span>
+      </button>
+
+    </nav>
+
+    <!-- ===== CONTENU DES ONGLETS ===== -->
+    <main class="panels">
+
+      <!-- ANGÈLE -->
+      <section class="panel" id="panel-angele" role="tabpanel" aria-labelledby="tab-angele">
+        <div class="panel__card">
+          <div class="panel__avatar" style="--avatar-color:#e84393;">A</div>
+          <div class="panel__content">
+            <div class="panel__tag">2ème année · marraine</div>
+            <h2 class="panel__name">Angèle</h2>
+            <p class="panel__role">La cheffe de cour — organise tout, oublie rien, et porte le rose mieux que Théodora ne portait la pourpre.</p>
+
+            <ul class="panel__facts">
+              <li><span class="fact__label">Filière</span> — précise-la ici selon ta formation</li>
+              <li><span class="fact__label">Superpouvoir</span> — motiver toute l'ifam à 8h un lundi</li>
+              <li><span class="fact__label">Boisson signature</span> — un soda rose, forcément</li>
+              <li><span class="fact__label">Réplique culte</span> — « on est une ifam, pas une dynastie... enfin presque »</li>
+            </ul>
+
+            <p class="panel__note">Remplace ce texte par ta propre bio, tes photos et tes anecdotes avec Meli et Colin 💗</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MELI -->
+      <section class="panel" id="panel-meli" role="tabpanel" aria-labelledby="tab-meli" hidden>
+        <div class="panel__card">
+          <div class="panel__avatar" style="--avatar-color:#d63384;">M</div>
+          <div class="panel__content">
+            <div class="panel__tag">1ère année · filleule</div>
+            <h2 class="panel__name">Meli</h2>
+            <p class="panel__role">La petite nouvelle de la cour, adoptée officiellement le jour de l'intégration.</p>
+
+            <ul class="panel__facts">
+              <li><span class="fact__label">Filière</span> — à compléter</li>
+              <li><span class="fact__label">Superpouvoir</span> — rire à toutes les blagues d'Angèle et Colin</li>
+              <li><span class="fact__label">Boisson signature</span> — le classique fraise-grenadine</li>
+              <li><span class="fact__label">Réplique culte</span> — « attendez, on est censés faire quoi déjà ? »</li>
+            </ul>
+
+            <p class="panel__note">Remplace ce texte par ta propre bio, tes photos et tes anecdotes avec Angèle et Colin 💗</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLIN -->
+      <section class="panel" id="panel-colin" role="tabpanel" aria-labelledby="tab-colin" hidden>
+        <div class="panel__card">
+          <div class="panel__avatar" style="--avatar-color:#c2185b;">C</div>
+          <div class="panel__content">
+            <div class="panel__tag">2ème année · parrain</div>
+            <h2 class="panel__name">Colin</h2>
+            <p class="panel__role">Le co-chef de cour, garant du bon goût musical et des jeux à boire douteux.</p>
+
+            <ul class="panel__facts">
+              <li><span class="fact__label">Filière</span> — à compléter</li>
+              <li><span class="fact__label">Superpouvoir</span> — trouver un jeu de mots avec « Théodora »</li>
+              <li><span class="fact__label">Boisson signature</span> — n'importe quoi tant que c'est rose</li>
+              <li><span class="fact__label">Réplique culte</span> — « techniquement, c'est Théodora qui a décidé »</li>
+            </ul>
+
+            <p class="panel__note">Remplace ce texte par ta propre bio, tes photos et tes anecdotes avec Angèle et Meli 💗</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>hIgh Volume © promo — fait avec 💗 et un sens de l'humour byzantin</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

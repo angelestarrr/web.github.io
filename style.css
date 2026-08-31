@@ -1,0 +1,312 @@
+/* =========================================================
+   hIgh Volume — feuille de style
+   Palette : rose impérial + or byzantin, en clin d'œil à Théodora
+   ========================================================= */
+
+:root {
+  /* --- Couleurs --- */
+  --pink-bg: #ffe4f0;        /* fond général, rose très pâle */
+  --pink-bg-soft: #fff3f8;   /* fond des cartes */
+  --pink-main: #e84393;      /* rose principal, boutons actifs */
+  --pink-deep: #ad1457;      /* rose foncé pour le texte fort */
+  --plum: #3d1f2b;           /* texte principal, quasi bordeaux-noir */
+  --gold: #c9a24b;           /* or byzantin, pour les accents "Théodora" */
+  --gold-light: #f1dfa8;
+  --white: #ffffff;
+
+  /* --- Typographies --- */
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Quicksand", "Segoe UI", sans-serif;
+
+  /* --- Divers --- */
+  --radius: 18px;
+  --shadow: 0 12px 30px rgba(173, 20, 87, 0.15);
+}
+
+/* --- Réinitialisation simple --- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--plum);
+  background-color: var(--pink-bg);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Fond décoratif "mosaïque byzantine"
+   Un quadrillage de petits points or/rose en arrière-plan
+   ========================================================= */
+.mosaic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle, rgba(201, 162, 75, 0.35) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(232, 67, 147, 0.18) 1.5px, transparent 1.5px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* =========================================================
+   EN-TÊTE
+   ========================================================= */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.header__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 5rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--pink-deep);
+  text-shadow: 2px 2px 0 var(--gold-light);
+  letter-spacing: 0.01em;
+}
+
+.header__subtitle {
+  font-size: 1.05rem;
+  margin: 10px 0 18px;
+  color: var(--plum);
+}
+
+.header__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--pink-main);
+  max-width: 480px;
+  margin: 0 auto;
+  border-top: 1px solid var(--gold-light);
+  border-bottom: 1px solid var(--gold-light);
+  padding: 12px 16px;
+}
+
+/* =========================================================
+   ONGLETS (navigation entre les 3 membres)
+   ========================================================= */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--pink-bg-soft);
+  background-color: var(--white);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--plum);
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.tab:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.tab:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Onglet actuellement sélectionné, mis en avant en rose + or */
+.tab[aria-selected="true"] {
+  border-color: var(--pink-main);
+  background-color: var(--pink-bg-soft);
+  box-shadow: var(--shadow);
+}
+
+.tab__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+  background-color: var(--avatar-color, var(--pink-main));
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--gold-light);
+}
+
+/* =========================================================
+   PANNEAUX DE CONTENU (infos de chaque membre)
+   ========================================================= */
+.panels {
+  position: relative;
+}
+
+.panel__card {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  background-color: var(--pink-bg-soft);
+  border: 1px solid var(--gold-light);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+
+  /* petite animation d'apparition, désactivée si l'utilisateur préfère moins de mouvement */
+  animation: fade-in 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel__card {
+    animation: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Grand avatar façon icône byzantine : double cadre or + rose */
+.panel__avatar {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--white);
+  background-color: var(--avatar-color, var(--pink-main));
+  box-shadow:
+    0 0 0 4px var(--white),
+    0 0 0 8px var(--gold),
+    0 0 0 11px var(--pink-bg-soft);
+}
+
+.panel__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel__tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  background-color: var(--white);
+  border: 1px solid var(--gold-light);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.panel__name {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--pink-deep);
+  margin: 0 0 6px;
+}
+
+.panel__role {
+  font-size: 1.02rem;
+  margin: 0 0 18px;
+  color: var(--plum);
+}
+
+.panel__facts {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.panel__facts li {
+  background-color: var(--white);
+  border-left: 3px solid var(--pink-main);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+}
+
+.fact__label {
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.panel__note {
+  font-size: 0.85rem;
+  color: #8a5a72;
+  font-style: italic;
+  margin: 0;
+}
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 0.85rem;
+  color: #a9527a;
+}
+
+/* =========================================================
+   RESPONSIVE — mobile
+   ========================================================= */
+@media (max-width: 560px) {
+  .panel__card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .panel__facts li {
+    text-align: left;
+  }
+
+  .tab__name {
+    display: none; /* sur mobile, on garde juste les avatars pour gagner de la place */
+  }
+
+  .tab {
+    padding: 10px;
+  }
+}
